@@ -1,0 +1,30 @@
+# Node.js
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+.env*.local
+.vercel
+.netlify
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# .NET / C#
+[Dd]ebug/
+[Rr]elease/
+**/bin/
+**/obj/
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+.vscode/
+
+# Misc
+.DS_Store
+*.pem
