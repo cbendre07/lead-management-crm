@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5117",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://dh-leadcrm.netlify.app",
   headers: {
     "Content-Type": "application/json",
   },
