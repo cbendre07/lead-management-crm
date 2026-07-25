@@ -33,7 +33,10 @@
 	});
 	builder.Services.AddAuthorization();
 	var corsOrigins = builder.Configuration["Cors:AllowedOrigins"]?? "http://localhost:5173,https://dh-leadcrm.netlify.app,https://dh-leadcrm.vercel.app";
-	var allowedOrigins = corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries);
+	var allowedOriginsList = new System.Collections.Generic.List<string>(corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries));
+	if (!allowedOriginsList.Contains("https://dh-leadcrm.vercel.app")) allowedOriginsList.Add("https://dh-leadcrm.vercel.app");
+	if (!allowedOriginsList.Contains("https://dh-leadcrm.netlify.app")) allowedOriginsList.Add("https://dh-leadcrm.netlify.app");
+	var allowedOrigins = allowedOriginsList.ToArray();
 	builder.Services.AddCors(options => options.AddPolicy("Frontend", policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 	var app = builder.Build();
