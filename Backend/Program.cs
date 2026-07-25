@@ -32,7 +32,7 @@
 		options.TokenValidationParameters = new TokenValidationParameters { ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)), ValidateIssuer = true, ValidIssuer = builder.Configuration["Jwt:Issuer"], ValidateAudience = true, ValidAudience = builder.Configuration["Jwt:Audience"], ValidateLifetime = true, ClockSkew = TimeSpan.FromMinutes(1) };
 	});
 	builder.Services.AddAuthorization();
-	var corsOrigins = builder.Configuration["Cors:AllowedOrigins"]?? "http://localhost:5173,https://dh-leadcrm.netlify.app";
+	var corsOrigins = builder.Configuration["Cors:AllowedOrigins"]?? "http://localhost:5173,https://dh-leadcrm.netlify.app,https://dh-leadcrm.vercel.app";
 	var allowedOrigins = corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries);
 	builder.Services.AddCors(options => options.AddPolicy("Frontend", policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
